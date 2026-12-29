@@ -113,9 +113,8 @@ class CrxcavatorConnector(BaseConnector):
     def replace_dict(self, d):
         new = {}
         for k, v in d.items():
-            if isinstance(v, dict):
-                v = self.replace_dict(v)
-            new[k.replace(".", "_")] = v
+            mapped_value = self.replace_dict(v) if isinstance(v, dict) else v
+            new[k.replace(".", "_")] = mapped_value
         return new
 
     def _process_empty_response(self, response, action_result):
