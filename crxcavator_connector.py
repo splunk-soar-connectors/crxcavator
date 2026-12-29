@@ -48,7 +48,9 @@ class CrxcavatorConnector(BaseConnector):
             if input_str and self._python_version == 2:
                 input_str = UnicodeDammit(input_str).unicode_markup.encode("utf-8")
         except:
-            self.debug_print("Error occurred while handling python 2to3 compatibility for the input string")
+            self.debug_print(
+                "Error occurred while handling python 2to3 compatibility for the input string"
+            )
 
         return input_str
 
@@ -101,7 +103,9 @@ class CrxcavatorConnector(BaseConnector):
             return data
         else:
             if prev_key is not None:
-                new_key = prev_key[0:-1] if (prev_key.endswith("s") and len(prev_key) > 1) else prev_key
+                new_key = (
+                    prev_key[0:-1] if (prev_key.endswith("s") and len(prev_key) > 1) else prev_key
+                )
                 return {new_key: data}
             else:
                 return data
@@ -119,7 +123,10 @@ class CrxcavatorConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Status code: {response.status_code}. Empty response and no information in the header"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Status code: {response.status_code}. Empty response and no information in the header",
+            ),
             None,
         )
 
@@ -150,13 +157,19 @@ class CrxcavatorConnector(BaseConnector):
             resp_json = r.json()
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {err}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {err}"
+                ),
+                None,
+            )
 
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         message = "Error from server. Status Code: {} Data from server: {}".format(
-            r.status_code, self._handle_py_ver_compat_for_input_str(r.text.replace("{", "{{").replace("}", "}}"))
+            r.status_code,
+            self._handle_py_ver_compat_for_input_str(r.text.replace("{", "{{").replace("}", "}}")),
         )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
@@ -181,7 +194,8 @@ class CrxcavatorConnector(BaseConnector):
 
         # everything else is actually an error at this point
         message = "Can't process response from server. Status Code: {} Data from server: {}".format(
-            r.status_code, self._handle_py_ver_compat_for_input_str(r.text.replace("{", "{{").replace("}", "}}"))
+            r.status_code,
+            self._handle_py_ver_compat_for_input_str(r.text.replace("{", "{{").replace("}", "}}")),
         )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
@@ -196,7 +210,9 @@ class CrxcavatorConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = self._base_url + endpoint
@@ -205,7 +221,10 @@ class CrxcavatorConnector(BaseConnector):
             r = request_func(url, verify=config.get("verify_server_cert", True), **kwargs)
         except Exception as e:
             err = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {err}"),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -249,7 +268,8 @@ class CrxcavatorConnector(BaseConnector):
             return action_result.get_status()
         if response is None:
             return action_result.set_status(
-                phantom.APP_ERROR, "Received unexpected response from the server. Please try again by providing a valid input"
+                phantom.APP_ERROR,
+                "Received unexpected response from the server. Please try again by providing a valid input",
             )
         endpoint = f"/report/{extension_id}"
 
@@ -258,7 +278,8 @@ class CrxcavatorConnector(BaseConnector):
             return action_result.get_status()
         if response2 is None:
             return action_result.set_status(
-                phantom.APP_ERROR, "Received unexpected response from the server. Please try again by providing a valid input"
+                phantom.APP_ERROR,
+                "Received unexpected response from the server. Please try again by providing a valid input",
             )
         try:
             for data in response2:
@@ -281,7 +302,9 @@ class CrxcavatorConnector(BaseConnector):
                 }
             )
         except:
-            return action_result.set_status(phantom.APP_ERROR, "Error occurred while processing response from the server")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Error occurred while processing response from the server"
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -300,7 +323,8 @@ class CrxcavatorConnector(BaseConnector):
             ret_val, response = self._make_rest_call(endpoint, action_result)
             if response is None:
                 return action_result.set_status(
-                    phantom.APP_ERROR, "Received unexpected response from the server. Please try again by providing a valid input"
+                    phantom.APP_ERROR,
+                    "Received unexpected response from the server. Please try again by providing a valid input",
                 )
             versions = []
             try:
@@ -309,7 +333,8 @@ class CrxcavatorConnector(BaseConnector):
             except Exception as e:
                 err = self._get_error_message_from_exception(e)
                 return action_result.set_status(
-                    phantom.APP_ERROR, f"Error occurred while processing response for version from the server. {err}"
+                    phantom.APP_ERROR,
+                    f"Error occurred while processing response for version from the server. {err}",
                 )
 
             latest = max(versions, key=self.major_minor_micro_patch)
@@ -321,7 +346,8 @@ class CrxcavatorConnector(BaseConnector):
             return action_result.get_status()
         if response is None:
             return action_result.set_status(
-                phantom.APP_ERROR, "Received unexpected response from the server. Please try again by providing a valid input"
+                phantom.APP_ERROR,
+                "Received unexpected response from the server. Please try again by providing a valid input",
             )
 
         try:
@@ -332,9 +358,18 @@ class CrxcavatorConnector(BaseConnector):
             data.update({"version": response["version"]})
             action_result.add_data(data)
             total_risk = data["risk"]["total"]
-            action_result.update_summary({"extension_id": extension_id, "version": response["version"], "total_risk": total_risk})
+            action_result.update_summary(
+                {
+                    "extension_id": extension_id,
+                    "version": response["version"],
+                    "total_risk": total_risk,
+                }
+            )
         except:
-            return action_result.set_status(phantom.APP_ERROR, "Error occurred while processing response from the server for given extension ID")
+            return action_result.set_status(
+                phantom.APP_ERROR,
+                "Error occurred while processing response from the server for given extension ID",
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -356,7 +391,9 @@ class CrxcavatorConnector(BaseConnector):
         version = response.get("version")
         code = response.get("code")
 
-        action_result.update_summary({"code": code, "extension_id": extension_id, "version": version})
+        action_result.update_summary(
+            {"code": code, "extension_id": extension_id, "version": version}
+        )
         msg = response.get("message", "Successfully submitted extension")
         return action_result.set_status(phantom.APP_SUCCESS, msg)
 
@@ -392,7 +429,10 @@ class CrxcavatorConnector(BaseConnector):
         try:
             self._python_version = int(sys.version_info[0])
         except:
-            return self.set_status(phantom.APP_ERROR, "Error occurred while fetching the phantom server's python major version.")
+            return self.set_status(
+                phantom.APP_ERROR,
+                "Error occurred while fetching the phantom server's python major version.",
+            )
 
         return phantom.APP_SUCCESS
 
