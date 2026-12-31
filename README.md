@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 2.0.0 <br>
 Product Vendor: DUO Security <br>
 Product Name: CRXcavator <br>
-Minimum Product Version: 4.8.24304
+Minimum Product Version: 7.0.0
 
 Connects to CRXCavator.io service that provides reputation and risk scoring for Chrome Extensions
 

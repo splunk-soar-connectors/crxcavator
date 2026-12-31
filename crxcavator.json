@@ -7,7 +7,7 @@
     "logo": "logo_crxcavator.svg",
     "logo_dark": "logo_crxcavator_dark.svg",
     "product_name": "CRXcavator",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "license": "Copyright (c) 2020-2026 Splunk Inc.",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-07-31T00:34:06.783259Z",
     "package_name": "phantom_crxcavator",
     "main_module": "crxcavator_connector.py",
-    "min_phantom_version": "4.8.24304",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "verify_server_cert": {
