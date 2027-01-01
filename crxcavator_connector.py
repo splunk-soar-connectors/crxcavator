@@ -47,7 +47,7 @@ class CrxcavatorConnector(BaseConnector):
         try:
             if input_str and self._python_version == 2:
                 input_str = UnicodeDammit(input_str).unicode_markup.encode("utf-8")
-        except:
+        except BaseException:
             self.debug_print(
                 "Error occurred while handling python 2to3 compatibility for the input string"
             )
@@ -70,7 +70,7 @@ class CrxcavatorConnector(BaseConnector):
             else:
                 error_code = consts.ERR_CODE_MSG
                 error_msg = consts.ERR_MSG_UNAVAILABLE
-        except:
+        except BaseException:
             error_code = consts.ERR_CODE_MSG
             error_msg = consts.ERR_MSG_UNAVAILABLE
 
@@ -78,7 +78,7 @@ class CrxcavatorConnector(BaseConnector):
             error_msg = self._handle_py_ver_compat_for_input_str(error_msg)
         except TypeError:
             error_msg = consts.TYPE_ERR_MSG
-        except:
+        except BaseException:
             error_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
@@ -86,7 +86,7 @@ class CrxcavatorConnector(BaseConnector):
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
-        except:
+        except BaseException:
             self.debug_print("Error occurred while parsing error message")
             error_text = consts.PARSE_ERR_MSG
 
@@ -142,7 +142,7 @@ class CrxcavatorConnector(BaseConnector):
             split_lines = error_text.split("\n")
             split_lines = [x.strip() for x in split_lines if x.strip()]
             error_text = "\n".join(split_lines)
-        except:
+        except BaseException:
             error_text = "Cannot parse error details"
 
         message = f"Status Code: {status_code}. Data from server:\n{self._handle_py_ver_compat_for_input_str(error_text)}\n"
@@ -300,7 +300,7 @@ class CrxcavatorConnector(BaseConnector):
                     "latest_version": latest,
                 }
             )
-        except:
+        except BaseException:
             return action_result.set_status(
                 phantom.APP_ERROR, "Error occurred while processing response from the server"
             )
@@ -364,7 +364,7 @@ class CrxcavatorConnector(BaseConnector):
                     "total_risk": total_risk,
                 }
             )
-        except:
+        except BaseException:
             return action_result.set_status(
                 phantom.APP_ERROR,
                 "Error occurred while processing response from the server for given extension ID",
@@ -427,7 +427,7 @@ class CrxcavatorConnector(BaseConnector):
         # Fetching the Python major version
         try:
             self._python_version = int(sys.version_info[0])
-        except:
+        except BaseException:
             return self.set_status(
                 phantom.APP_ERROR,
                 "Error occurred while fetching the phantom server's python major version.",
